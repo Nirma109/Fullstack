@@ -142,6 +142,9 @@ nav a:hover::after {
 
     padding: 75px 8%;
 
+    align-items: center;
+    gap: 50px;
+    padding: 75px 8%;
     background: var(--light-blue);
 }
 
