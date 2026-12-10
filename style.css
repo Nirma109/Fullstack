@@ -136,6 +136,12 @@ nav a:hover::after {
 .hero {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 50px;
+
+    padding: 75px 8%;
+
     align-items: center;
     gap: 50px;
     padding: 75px 8%;
