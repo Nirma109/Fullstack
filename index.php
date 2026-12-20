@@ -1,4 +1,11 @@
 <?php
+require_once 'session_config.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit;
+}
+
 require_once 'functions.php';
 require_once 'connect.php';
 
@@ -188,6 +195,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
     <a href="#academic">Academic Support</a>
     <a href="#media">Media Library</a>
     <a href="#contact">Contact</a>
+    <a href="logout.php">Logout</a>
 </nav>
 
     </header>
