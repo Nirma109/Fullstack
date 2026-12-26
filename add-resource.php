@@ -1,8 +1,7 @@
-
-
 <?php
 require_once 'auth_check.php';
 require_once 'connect.php';
+require_once 'blade.php';
 
 $message = '';
 
@@ -153,83 +152,7 @@ $courseStmt = $pdo->query(
 );
 
 $courses = $courseStmt->fetchAll();
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add New Resource</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="add-resource-container">
-
-    <h1>Add New Resource</h1>
-
-    <p class="add-resource-message">
-    <?= htmlspecialchars($message) ?>
-</p>
-
-    <form method="POST" enctype="multipart/form-data">
-
-        <label>Resource Title:</label>
-        <input type="text" name="Title" required>
-
-        <br><br>
-
-        <label>Description:</label>
-        <textarea name="Description"></textarea>
-
-        <br><br>
-
-        <label>Resource Type:</label>
-        <select name="ResourceType" required>
-            <option value="">Select Type</option>
-            <option value="Lecture Notes">Lecture Notes</option>
-            <option value="Practice Exercises">Practice Exercises</option>
-            <option value="Online Tutorials">Online Tutorials</option>
-            <option value="Study Material">Study Material</option>
-        </select>
-
-        <br><br>
-
-        <label>Resource Link:</label>
-        <input type="url" name="ResourceLink">
-
-        <br><br>
-
-        <label>Thumbnail Image:</label>
-        <input type="file" name="ThumbnailFile"
-               accept="image/jpeg,image/png,image/webp">
-
-        <br><br>
-
-        <label>Existing Course:</label>
-        <select name="CourseID">
-            <option value="">Select Existing Course</option>
-
-            <?php foreach ($courses as $course): ?>
-                <option value="<?= (int)$course['CourseID'] ?>">
-                    <?= htmlspecialchars($course['CourseName']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-
-        <br><br>
-
-        <label>Or Enter a New Course:</label>
-        <input type="text" name="OtherCourse"
-               placeholder="e.g. Biology, Mathematics">
-
-        <br><br>
-
-        <button type="submit">Add Resource</button>
-
-    </form>
-
-    <a href="index.php" class="back-home">Back to Homepage</a>
-
-</body>
-</html>
+echo $blade->run('add-resource', [
+    'message' => $message,
+    'courses' => $courses
+]);

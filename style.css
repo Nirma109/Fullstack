@@ -1306,4 +1306,130 @@ nav a:hover::after {
         padding: 35px 25px;
     }
 }
+/* ===== Edit Resource Form - Matching Add Resource ===== */
 
+.edit-resource-container {
+    max-width: 700px;
+    margin: 45px auto;
+    padding: 35px 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(20, 45, 78, 0.09);
+}
+
+/* Form Heading */
+.edit-resource-container h2 {
+    text-align: center;
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+/* Form Layout */
+.edit-resource-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Labels */
+.edit-resource-container label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Input Fields */
+.edit-resource-container input,
+.edit-resource-container select,
+.edit-resource-container textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #f8fafc;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+/* Textarea */
+.edit-resource-container textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Focus Effect */
+.edit-resource-container input:focus,
+.edit-resource-container select:focus,
+.edit-resource-container textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(38, 139, 155, 0.12);
+}
+
+/* File Upload */
+.edit-resource-container input[type="file"] {
+    background: var(--white);
+    cursor: pointer;
+}
+
+/* Update Button */
+.edit-resource-container button {
+    margin-top: 18px;
+    padding: 13px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-resource-container button:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Message */
+.edit-resource-message {
+    color: #dc2626;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Back to Homepage */
+.edit-back-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.edit-back-home:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Responsive Form */
+@media (max-width: 600px) {
+    .edit-resource-container {
+        margin: 25px 12px;
+        padding: 25px 18px;
+    }
+
+    .edit-resource-container h2 {
+        font-size: 24px;
+    }
+}

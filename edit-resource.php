@@ -1,8 +1,7 @@
-
-
 <?php
 require_once 'auth_check.php';
 require_once 'connect.php';
+require_once 'blade.php';
 
 $message = '';
 
@@ -161,89 +160,8 @@ $courseStmt = $pdo->query(
 );
 
 $courses = $courseStmt->fetchAll();
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Resource</title>
-</head>
-<body>
-
-    <h1>Edit Resource</h1>
-
-    <p><?= htmlspecialchars($message) ?></p>
-
-    <form method="POST" enctype="multipart/form-data">
-
-        <label>Resource Title:</label>
-        <input type="text" name="Title"
-               value="<?= htmlspecialchars($resource['Title']) ?>"
-               required>
-
-        <br><br>
-
-        <label>Description:</label>
-        <textarea name="Description"><?= htmlspecialchars($resource['Description'] ?? '') ?></textarea>
-
-        <br><br>
-
-        <label>Resource Type:</label>
-        <select name="ResourceType" required>
-
-            <?php
-            $types = [
-                'Lecture Notes',
-                'Practice Exercises',
-                'Online Tutorials',
-                'Study Material'
-            ];
-
-            foreach ($types as $type):
-            ?>
-                <option value="<?= htmlspecialchars($type) ?>"
-                    <?= $resource['ResourceType'] === $type ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($type) ?>
-                </option>
-            <?php endforeach; ?>
-
-        </select>
-
-        <br><br>
-
-        <label>Resource Link:</label>
-        <input type="url" name="ResourceLink"
-               value="<?= htmlspecialchars($resource['ResourceLink'] ?? '') ?>">
-
-        <br><br>
-
-        <label>New Thumbnail Image:</label>
-        <input type="file" name="ThumbnailFile"
-               accept="image/jpeg,image/png,image/webp">
-
-        <br><br>
-
-        <label>Course:</label>
-        <select name="CourseID" required>
-
-            <?php foreach ($courses as $course): ?>
-                <option value="<?= (int)$course['CourseID'] ?>"
-                    <?= $resource['CourseID'] == $course['CourseID'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($course['CourseName']) ?>
-                </option>
-            <?php endforeach; ?>
-
-        </select>
-
-        <br><br>
-
-        <button type="submit">Update Resource</button>
-
-    </form>
-
-    <p><a href="index.php">Back to Homepage</a></p>
-
-</body>
-</html>
+echo $blade->run('edit-resource', [
+    'message' => $message,
+    'resource' => $resource,
+    'courses' => $courses
+]);
